@@ -25,3 +25,47 @@
 
 
 
+- **frpc (client)**: Defines which local service to expose.
+
+- 
+- **frps (server)**: Listens for connections from frpc and forwards them.  
+
+---
+
+
+
+
+## 🔹 3. Installing FRP
+
+### On AWS EC2 (Server)
+
+
+1. Launch an **EC2 instance** (Ubuntu recommended).
+  
+2. Update and install tools:
+   ```
+   sudo apt update && sudo apt upgrade -y
+   
+   wget https://github.com/fatedier/frp/releases/download/v0.60.0/frp_0.60.0_linux_amd64.tar.gz
+   
+   tar -xvzf frp_0.60.0_linux_amd64.tar.gz
+   cd frp_0.60.0_linux_amd64
+   ```
+
+
+3. Configure frps.ini:
+
+```
+   [common]
+bind_port = 7000
+dashboard_port = 7500
+dashboard_user = admin
+dashboard_pwd = password123
+```
+
+
+4. Start FRP server:
+
+```
+ ./frps -c frps.ini
+```   
