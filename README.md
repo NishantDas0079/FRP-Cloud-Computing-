@@ -89,6 +89,20 @@ On Local Machine (Client)
 
 
 2. Extract and enter folder:
+   
 ```
 tar -xvzf frp_0.60.0_linux_amd64.tar.gz
 cd frp_0.60.0_linux_amd64
+```
+
+```
+[common]
+server_addr = <AWS_EC2_Public_IP>
+server_port = 7000
+
+[web]
+type = tcp
+local_ip = 127.0.0.1
+local_port = 8080
+remote_port = 8080
+```
