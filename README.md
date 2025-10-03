@@ -95,6 +95,8 @@ tar -xvzf frp_0.60.0_linux_amd64.tar.gz
 cd frp_0.60.0_linux_amd64
 ```
 
+3. Configure frpc.ini:
+
 ```
 [common]
 server_addr = <AWS_EC2_Public_IP>
@@ -106,3 +108,91 @@ local_ip = 127.0.0.1
 local_port = 8080
 remote_port = 8080
 ```
+
+
+local_port: Port of service running locally (e.g., web app on 8080).
+
+remote_port: Port on EC2 that will expose the service.
+
+
+
+4. Start FRP client:
+
+```
+./frpc -c frpc.ini
+```
+
+
+🔹 4. Accessing Local Service
+
+Open in browser:
+
+```
+http://<AWS_EC2_Public_IP>:8080
+```
+
+FRP forwards requests from EC2 → local system.
+
+
+
+
+🔹 5. Useful Commands
+
+Run FRP in background:
+
+```
+nohup ./frps -c frps.ini > frps.log 2>&1 &
+nohup ./frpc -c frpc.ini > frpc.log 2>&1 &
+```
+
+Stop running FRP:
+
+```
+pkill frps
+pkill frpc
+```
+
+
+
+🔹 6. Security Tips
+
+Change default ports (7000, 7500).
+
+Use strong dashboard password.
+
+Restrict access to FRP ports via AWS Security Groups.
+
+Prefer using domain + SSL (with Nginx/Certbot) for production.
+
+
+
+---
+
+
+
+
+🔹 7. Quick Example
+
+👉 Suppose you have a local Flask app on port 5000.
+
+In frpc.ini:
+
+```
+[flask_app]
+type = tcp
+local_ip = 127.0.0.1
+local_port = 5000
+remote_port = 9000
+```
+
+Access from anywhere:
+```
+http://<AWS_EC2_IP>:9000
+```
+
+
+---
+
+
+
+✅ With this setup, you’ve exposed a local development server to the internet securely via FRP on AWS EC2.
