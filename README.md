@@ -69,3 +69,26 @@ dashboard_pwd = password123
 ```
  ./frps -c frps.ini
 ```   
+
+
+
+
+5. Open required security group ports in AWS:
+
+7000 (FRP communication)
+
+7500 (Dashboard, optional)
+
+Ports of your app (e.g., 8080, 22, etc.)
+
+
+
+On Local Machine (Client)
+
+1. Download FRP (same version as server).
+
+
+2. Extract and enter folder:
+```
+tar -xvzf frp_0.60.0_linux_amd64.tar.gz
+cd frp_0.60.0_linux_amd64
